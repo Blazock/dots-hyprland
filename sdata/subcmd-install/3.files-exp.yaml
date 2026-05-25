@@ -9,8 +9,8 @@
 version: "1.0"
 user_preferences:
   shell: "fish" # fish | zsh
-  terminal: "foot" # kitty | foot
-  keybindings: "default" # default | vim
+  terminal: "kitty" # kitty | foot
+  keybindings: "vim" # default | vim
 patterns:
   # Always install these files
   - from: "dots/.config/quickshell/ii"
@@ -19,30 +19,30 @@ patterns:
   # Conditionally install these files
   - from: "dots/.config/fish"
     to: "$XDG_CONFIG_HOME/fish"
-    mode: "sync"
+    mode: "skip"
     excludes: ["conf.d"]
     condition:
       type: "shell"
       value: "fish"
   - from: "dots/.config/zshrc.d"
     to: "$XDG_CONFIG_HOME/zshrc.d"
-    mode: "sync"
+    mode: "skip"
     condition:
       type: "shell"
       value: "zsh"
   - from: "dots/.config/foot"
     to: "$XDG_CONFIG_HOME/foot"
-    mode: "sync"
+    mode: "skip"
     condition:
       type: "terminal"
       value: "foot"
   - from: "dots/.config/kitty"
     to: "$XDG_CONFIG_HOME/kitty"
-    mode: "sync"
+    mode: "skip"
     condition:
       type: "terminal"
       value: "kitty"
-  # Hyprland    
+  # Hyprland
   - from: "dots/.config/hypr"
     to: "$XDG_CONFIG_HOME/hypr"
     mode: "sync"
@@ -66,7 +66,7 @@ patterns:
   # Fontconfig (default - fontsets handled separately if FONTSET_DIR_NAME is set)
   - from: "dots/.config/fontconfig"
     to: "$XDG_CONFIG_HOME/fontconfig"
-    mode: "sync"
+    mode: "skip"
   # MISC config directories (other .config directories)
   - from: "dots/.config/fuzzel"
     to: "$XDG_CONFIG_HOME/fuzzel"
@@ -82,7 +82,7 @@ patterns:
     mode: "sync"
   - from: "dots/.config/mpv"
     to: "$XDG_CONFIG_HOME/mpv"
-    mode: "sync"
+    mode: "skip"
   - from: "dots/.config/qt5ct"
     to: "$XDG_CONFIG_HOME/qt5ct"
     mode: "sync"
